@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prémio do Público — AEL Pro Awards</title>
+<meta name="description" content="Vota no Prémio do Público da gala AEL Pro Awards, dos Cursos Profissionais do Agrupamento de Escolas da Lourinhã.">
+<meta property="og:title" content="Prémio do Público — AEL Pro Awards">
+<meta property="og:description" content="Conhece os projetos dos Cursos Profissionais e vota no teu favorito.">
+<meta name="theme-color" content="#3d0000">
+</head>
+<body style="margin:0;min-height:100vh;background:#3d0000;color:#f7ecd6;font-family:Helvetica,Arial,sans-serif">
+<p id="carregar" style="text-align:center;padding:30vh 20px 0;letter-spacing:.08em">A carregar a votação…</p>
+<script>
+/* Votação do Prémio do Público (AEL Pro Awards).
+   A página vem do Apps Script da escola, sem usar a conta Google de quem vota.
+   Para mudar a página, altera-se o Index.html no Apps Script e cria-se uma nova versão; este ficheiro não muda. */
+(function carregar(tentativa) {
+  fetch('https://script.google.com/macros/s/AKfycbwTiGsJZI7tFrQM3bqacdMc_ML_VVJBmke7YCou99igidjtxuAtmEIU2LbXqBAYTmtO/exec', {
+    method: 'POST', body: JSON.stringify({ acao: 'pagina', args: [] }), credentials: 'omit', redirect: 'follow'
+  }).then(function (r) { return r.json(); }).then(function (j) {
+    if (!j.r) throw new Error(j.erro || 'sem página');
+    document.open(); document.write(j.r); document.close();
+  }).catch(function () {
+    if (tentativa < 2) return setTimeout(function () { carregar(tentativa + 1); }, 1500);
+    document.getElementById('carregar').innerHTML = 'Não foi possível carregar a votação.<br><a href="" style="color:#d9b650">Tentar outra vez</a>';
+  });
+})(0);
+</script>
+</body>
+</html>
